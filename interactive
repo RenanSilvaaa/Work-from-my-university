@@ -1,0 +1,167 @@
+#include <iostream>
+#include <stdio.h>
+#include <stdlib.h>
+using namespace std;
+
+typedef struct{
+     int numeros;
+} valores;
+valores v[50];
+int total=0;
+
+void Add(){
+    int numero;
+    cout<<"Programa para adicionar numeros"<<endl;
+    if (total>=50){
+        cout<<"Vetor lotado, nao e possivel adicionar mais"<<endl;
+        return;
+    }
+        cout<<"Adicione um numero: "; cin>>numero;
+        if ((numero>=1 && numero<= 20 )|| (numero >=50 && numero <=60) || (numero >=100 && numero<=120)){
+            for (int i = 0; i < total; i++) {
+                if (v[i].numeros == numero) {
+                    cout << "Numero existente, nao adicione novamente" << endl;
+                    return; 
+                }
+            }
+            v[total].numeros=numero;
+            total++;
+            cout<<"numero adicionado!"<<endl;
+        } else {
+            cout<< "Número errado"<<endl;
+        }
+    
+}
+int pesquisaSequencial(int numer0){
+    for (int i = 0; i < total; i++) {
+        if (v[i].numeros == numer0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int pesquisaBinaria(int x){
+    int min = 0, max = total - 1, meio;
+
+    while (min <= max) {
+        meio = min + (max - min) / 2;
+        if (v[meio].numeros == x) {
+            return meio;
+        } else if (v[meio].numeros < x) {
+            min = meio + 1;
+        } else {
+            max = meio - 1;
+        }
+    }
+    return -1;
+}
+
+
+void Pesquisar(){
+    int tipo_Pesquisa, numBusca;
+    cout << "Escolha um metodo de pesquisa:"<<endl;
+    cout << "[1] Sequencial"<<endl;
+    cout << "[2] Binaria"<<endl;
+    cout << "Digite sua escolha: "; cin >> tipo_Pesquisa;
+
+    cout << "Digite o numero que deseja buscar: "; cin >> numBusca;
+
+    if (tipo_Pesquisa == 1) { 
+        int posicao = pesquisaSequencial(numBusca);
+        if (posicao != -1) {
+            cout << "Numero encontrado na posicao " << posicao << endl;
+        } else {
+            cout << "Numero nao encontrado." << endl;
+        }
+    } else if (tipo_Pesquisa == 2) { 
+        cout << "Verificando se o vetor está ordenado..." << endl;
+        bool ordenado = true;
+        for (int i = 1; i < total; i++) {
+            if (v[i].numeros < v[i-1].numeros) {
+                ordenado = false;
+                break;
+            }
+        }
+        if (!ordenado) {
+            cout << "Vetor nao esta ordenado, ordene-o primeiro" << endl;
+            return;
+        }
+
+        int posicao = pesquisaBinaria(numBusca);
+        if (posicao != -1) {
+            cout << "Numero encontrado na posicao " << posicao << endl;
+        } else {
+            cout << "Numero nao encontrado" << endl;
+        }
+    } else {
+        cout << "Opcao errada" << endl;
+    }
+}
+
+void bubbleSort(){
+    int temp;
+    bool trocou;
+    do {
+        trocou = false;
+        for (int i = 0; i < total - 1; i++) {
+            if (v[i].numeros > v[i + 1].numeros) {
+                temp = v[i].numeros;
+                v[i].numeros = v[i + 1].numeros;
+                v[i + 1].numeros = temp;
+                trocou = true;
+            }
+        }
+    } while (trocou);
+
+    cout << "Ordenado " << endl;
+}
+
+void insertionSort(){
+    for (int i = 1; i < total; i++) {
+        int chave = v[i].numeros;
+        int j = i - 1;
+        while (j >= 0 && v[j].numeros > chave) {
+            v[j + 1].numeros = v[j].numeros;
+            j--;
+        }
+        v[j + 1].numeros = chave;
+    }
+
+    cout << "Ordenado" << endl;
+}
+
+void Ordenar(){
+    if (total == 0) {
+        cout << "O vetor está vazio, adicione numeros." << endl;
+        return;
+    }
+
+    cout << "Escolha o metodo de ordenação:\n";
+    cout << "[1] BubbleSort\n";
+    cout << "[2] Insertion Sort\n";
+    int opcao;
+    cin >> opcao;
+
+    if (opcao == 1) bubbleSort();
+    else if (opcao == 2) insertionSort();
+    else cout << "Opcao errada" << endl;
+}
+
+int main() {
+int opcao;
+    do{
+    system("clear");
+    cout<<endl<<"Programa"<<endl;
+    cout<<"[1] ADICIONAR"<<endl;
+    cout<<"[2] PESQUISA"<<endl;
+    cout<<"[3] ORDENAR"<<endl;
+    cout<<"[0] SAIR"<<endl;
+    cout<<"OPCAO: ";cin>>opcao;
+    switch (opcao){
+        case 1: Add(); break;
+        case 2: Pesquisar();break;
+        case 3: Ordenar();break;
+    }
+    }while(opcao!=0);
+}
